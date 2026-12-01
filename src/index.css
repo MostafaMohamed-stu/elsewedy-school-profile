@@ -492,6 +492,115 @@ input[type="range"]::-webkit-slider-thumb:hover {
   gap: 24px;
 }
 
+.competition-modal {
+  scrollbar-width: none;
+}
+
+.competition-modal::-webkit-scrollbar {
+  display: none;
+}
+
+/* ISEF achievements: compact, scannable statistics within the competition modal. */
+.isef-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.isef-achievement-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 9px;
+  background: #F9FAFB;
+}
+
+.isef-achievement-card__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--primary-red-subtle);
+  color: var(--primary-red);
+}
+
+.isef-achievement-card__content {
+  min-width: 0;
+}
+
+.isef-achievement-card__stat {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 1px;
+  margin-bottom: 3px;
+}
+
+.isef-achievement-card__value {
+  color: var(--primary-red);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.isef-achievement-card__label {
+  color: #111827;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.isef-achievement-card p {
+  color: #4B5563;
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.isef-achievement-card--featured {
+  border-color: rgba(218, 27, 27, .55);
+  background: #FFF7F7;
+  box-shadow: inset 3px 0 0 var(--primary-red);
+}
+
+.isef-achievement-card--featured .isef-achievement-card__value,
+.isef-achievement-card--featured .isef-achievement-card__label {
+  color: var(--primary-red-hover);
+}
+
+.isef-achievement-card--featured p {
+  color: #7F1D1D;
+}
+
+html[data-theme='dark'] .isef-achievement-card {
+  border-color: rgba(255, 255, 255, .13);
+  background: #24252A;
+}
+
+html[data-theme='dark'] .isef-achievement-card__label {
+  color: #F3F4F6;
+}
+
+html[data-theme='dark'] .isef-achievement-card p {
+  color: #C7CBD4;
+}
+
+html[data-theme='dark'] .isef-achievement-card--featured {
+  border-color: rgba(239, 49, 49, .7);
+  background: rgba(218, 27, 27, .12);
+}
+
+html[data-theme='dark'] .isef-achievement-card--featured p {
+  color: #FECACA;
+}
+
 @keyframes competitionSlideNext {
   from { opacity: 0; transform: translateX(7%) scale(1.025); }
   to { opacity: 1; transform: translateX(0) scale(1); }
@@ -557,7 +666,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .competition-slide-dot:hover { transform: scaleY(1.35); }
 
 @media (max-width: 640px) {
-  .competition-slideshow {
+  .competition-slideshow:not(.competition-slideshow--isef) {
     min-height: 230px !important;
     max-height: 42vh !important;
   }
@@ -581,6 +690,27 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 @media (max-width: 640px) {
   .competitions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .isef-achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .isef-achievement-card {
+    gap: 8px;
+    padding: 11px 10px;
+  }
+
+  .isef-achievement-card__icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 430px) {
+  .isef-achievements-grid {
     grid-template-columns: 1fr;
   }
 }

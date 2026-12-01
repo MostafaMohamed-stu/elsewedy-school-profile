@@ -1,9 +1,45 @@
 import React, { useEffect, useState } from 'react';
-import { Award, CheckCircle2, ChevronLeft, ChevronRight, Images, Trophy, X } from 'lucide-react';
+import { Award, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, FlaskConical, FolderKanban, Images, MapPinned, Trophy, Users, X } from 'lucide-react';
 import Reveal from './common/Reveal';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const competitions = [
+  {
+    id: 'isef',
+    category: 'International Science Competition',
+    name: 'Regeneron ISEF',
+    detailName: 'Regeneron International Science and Engineering Fair (ISEF)',
+    shortDescription: 'Students develop original science and engineering projects, present their research, and gain experience in scientific judging.',
+    description: 'Regeneron ISEF is an international science and engineering competition where students present original research and engineering projects. Our students developed their ideas with support from teachers and engineers, prepared project posters, and presented their work through the school and Giza governorate competition stages.',
+    coverImage: '/assets/competitions/isef-logo.png',
+    images: [
+      '/assets/competitions/ISEF_1_4x3.jpg',
+      '/assets/competitions/ISEF_2_4x3.jpg',
+      '/assets/competitions/ISEF_3_4x3.jpg'
+    ],
+    whatWeDo: [
+      ['🔬', 'Research and Projects', 'Develop original scientific or engineering ideas and turn them into projects.'],
+      ['🛠️', 'Mentoring and Preparation', 'Refine projects with guidance from supervising teachers and engineers.'],
+      ['📊', 'Poster Presentations', 'Explain methods, results, and prototypes to judges.'],
+      ['🏆', 'Competition Rounds', 'Participate in the school exhibition and governorate selection stages.']
+    ],
+    gains: [
+      'Research and problem-solving experience',
+      'Teamwork and project planning skills',
+      'Confidence in presenting scientific ideas',
+      'Feedback from mentors and judges',
+      'Experience with competitive science exhibitions'
+    ],
+    achievement: 'Three school teams advanced through the Giza governorate selection rounds to compete at the national level.',
+    achievements: [
+      { value: '75', label: 'Participants', description: 'Students engaged in scientific research and engineering projects, including two external participants.', icon: Users },
+      { value: '45', label: 'Project Submissions', description: 'Ideas initially submitted for the competition.', icon: ClipboardList },
+      { value: '39', label: 'Recorded Projects', description: 'Including 3 individual projects, 35 school team projects, and 1 external team project.', icon: FolderKanban },
+      { value: '15', label: 'Qualifying Teams', description: 'Advanced to the first Giza governorate competition round.', icon: MapPinned },
+      { value: '9', label: 'Qualifying Teams', description: 'Advanced to the second governorate selection round, held at El Saidia School.', icon: FlaskConical },
+      { value: '3', label: 'National-Level Qualifying Teams', description: 'Successfully qualified to compete at the national level in Egypt.', icon: Trophy, featured: true }
+    ]
+  },
   {
     id: 'iymc',
     category: 'International Competition',
@@ -254,7 +290,7 @@ function CompetitionImage({ competition, onOpen }) {
       style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 14, overflow: 'hidden', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,.04)', height: '100%' }}
     >
       <div className="img-zoom-container" style={{ height: 250, background: '#F8FAFC' }}>
-        <img src={competition.images[0]} alt={competition.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img src={competition.coverImage || competition.images[0]} alt={competition.name} style={{ width: '100%', height: '100%', objectFit: competition.coverImage ? 'contain' : 'cover' }} />
         <span style={{ position: 'absolute', top: 12, left: 12, display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(17,24,39,.86)', color: '#fff', padding: '6px 11px', borderRadius: 999, fontSize: 11, fontWeight: 700 }}>
           <Images size={14} /> {competition.images.length} {competition.images.length === 1 ? 'photo' : 'photos'} inside
         </span>
@@ -293,8 +329,8 @@ function CompetitionSlideshow({ competition }) {
 
   return (
     <div
-      className="competition-slideshow"
-      style={{ position: 'relative', aspectRatio: '16 / 9', minHeight: 320, maxHeight: 'min(52vh, 440px)', background: isGraphic ? '#fff' : '#111827', overflow: 'hidden' }}
+      className={`competition-slideshow${competition.id === 'isef' ? ' competition-slideshow--isef' : ''}`}
+      style={{ position: 'relative', width: '100%', aspectRatio: competition.id === 'isef' ? '4 / 3' : '16 / 9', ...(competition.id === 'isef' ? {} : { minHeight: 320, maxHeight: 'min(52vh, 440px)' }), background: isGraphic ? '#fff' : '#111827', overflow: 'hidden' }}
     >
       <img
         key={`${competition.id}-${imageIndex}`}
@@ -356,14 +392,14 @@ export default function CompetitionsSection() {
 
       {selected && (
         <div className="modal-backdrop" data-lenis-prevent onClick={() => setSelected(null)} role="presentation" style={{ overflowY: 'auto', overscrollBehavior: 'contain' }}>
-          <div className="modal-dialog" data-lenis-prevent onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="competition-title" style={{ maxWidth: 780, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}>
+          <div className="modal-dialog competition-modal" data-lenis-prevent onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="competition-title" style={{ maxWidth: 780, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch' }}>
             <div style={{ position: 'relative' }}>
               <CompetitionSlideshow competition={selected} />
-              <button onClick={() => setSelected(null)} aria-label="Close competition details" style={{ position: 'absolute', top: 14, right: 14, width: 38, height: 38, border: 0, borderRadius: '50%', background: 'rgba(17,24,39,.82)', color: '#fff', display: 'grid', placeItems: 'center', cursor: 'pointer' }}><X size={19} /></button>
+              <button onClick={() => setSelected(null)} aria-label="Close competition details" style={{ position: 'absolute', zIndex: 3, top: 14, right: 14, width: 38, height: 38, border: 0, borderRadius: '50%', background: 'rgba(17,24,39,.82)', color: '#fff', display: 'grid', placeItems: 'center', cursor: 'pointer' }}><X size={19} /></button>
             </div>
-            <div style={{ padding: '30px clamp(22px, 5vw, 38px) 38px' }}>
+            <div style={{ padding: '24px clamp(22px, 5vw, 38px) 38px' }}>
               <span style={{ color: 'var(--primary-red)', fontWeight: 800, fontSize: 12, textTransform: 'uppercase' }}>Competition Name</span>
-              <h3 id="competition-title" style={{ fontSize: '1.65rem', color: '#111827', margin: '5px 0 16px' }}>{selected.name}</h3>
+              <h3 id="competition-title" style={{ fontSize: '1.65rem', color: '#111827', margin: '5px 0 16px' }}>{selected.detailName || selected.name}</h3>
               <DetailHeading icon={<Award size={19} />} title="Competition Description" />
               <p style={paragraphStyle}>{selected.description}</p>
               <DetailHeading icon={<Trophy size={19} />} title="What We Do" />
@@ -374,8 +410,25 @@ export default function CompetitionsSection() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 9, marginBottom: 26 }}>
                 {selected.gains.map((gain) => <div key={gain} style={{ display: 'flex', gap: 8, color: '#374151', fontSize: 13.5, lineHeight: 1.5 }}><CheckCircle2 size={17} color="var(--primary-red)" style={{ flexShrink: 0, marginTop: 2 }} />{gain}</div>)}
               </div>
-              <DetailHeading icon={<Trophy size={19} />} title="Student Achievement" />
-              <div style={{ ...paragraphStyle, marginBottom: 0, padding: '16px 18px', borderLeft: '4px solid var(--primary-red)', background: '#FFF7F7', borderRadius: 7 }}>{selected.achievement}</div>
+              <DetailHeading icon={<Trophy size={19} />} title="Student Achievements" />
+              {selected.achievements ? (
+                <div className="isef-achievements-grid">
+                  {selected.achievements.map(({ value, label, description, icon: Icon, featured }) => (
+                    <article className={`isef-achievement-card${featured ? ' isef-achievement-card--featured' : ''}`} key={label + value}>
+                      <div className="isef-achievement-card__icon" aria-hidden="true"><Icon size={19} strokeWidth={2.1} /></div>
+                      <div className="isef-achievement-card__content">
+                        <div className="isef-achievement-card__stat">
+                          <span className="isef-achievement-card__value">{value}</span>
+                          <span className="isef-achievement-card__label">{label}</span>
+                        </div>
+                        <p>{description}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ ...paragraphStyle, marginBottom: 0, padding: '16px 18px', borderLeft: '4px solid var(--primary-red)', background: '#FFF7F7', borderRadius: 7 }}>{selected.achievement}</div>
+              )}
             </div>
           </div>
         </div>

@@ -34,6 +34,7 @@ import { schoolHubs, arabicSchoolHubs } from '../data/schoolHubsData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const iconMap = {
+  Sparkles,
   UserCheck,
   CalendarCheck,
   Clock,
@@ -121,13 +122,15 @@ export default function Navbar({ onNavigate }) {
         { id: 'hero', label: 'الرئيسية', icon: Home, desc: 'أهلًا بيك في مدرستنا' },
         { id: 'about-overview', label: 'عن المدرسة', icon: Info, desc: 'رؤيتنا وقيادتنا' },
         { id: 'curriculum', label: 'التخصصات والمناهج', icon: BookOpen, desc: 'رحلة تعليمية لمدة ٣ سنين' },
-        { id: 'facilities', label: 'مرافق المدرسة', icon: Building2, desc: 'معامل واستوديوهات إبداعية' }
+        { id: 'facilities', label: 'مرافق المدرسة', icon: Building2, desc: 'معامل واستوديوهات إبداعية' },
+        { id: 'zspark-ecosystem', label: 'شركة ZSpark', icon: Sparkles, desc: 'منظومة البرمجيات المشغلة' }
       ]
     : [
         { id: 'hero', label: 'Home', icon: Home, desc: 'Welcome & Overview' },
         { id: 'about-overview', label: 'About School', icon: Info, desc: 'Leadership & Vision' },
         { id: 'curriculum', label: 'Tracks & Subjects', icon: BookOpen, desc: '3-Year Progression' },
-        { id: 'facilities', label: 'Campus Facilities', icon: Building2, desc: 'Labs & Creative Studios' }
+        { id: 'facilities', label: 'Campus Facilities', icon: Building2, desc: 'Labs & Creative Studios' },
+        { id: 'zspark-ecosystem', label: 'ZSpark Company', icon: Sparkles, desc: 'School Software Ecosystem' }
       ];
 
   const handleLinkClick = (id) => {
@@ -422,13 +425,16 @@ export default function Navbar({ onNavigate }) {
 
                 {/* Systems List */}
                 <div
+                  data-lenis-prevent
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '4px',
                     maxHeight: '320px',
                     overflowY: 'auto',
-                    paddingRight: '4px'
+                    paddingRight: '4px',
+                    overscrollBehavior: 'contain',
+                    WebkitOverflowScrolling: 'touch'
                   }}
                 >
                   {filteredHubs.length === 0 ? (

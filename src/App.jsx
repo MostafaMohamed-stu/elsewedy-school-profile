@@ -9,6 +9,7 @@ import CurriculumExplorer from './components/CurriculumExplorer';
 import FacilitiesSection from './components/FacilitiesSection';
 import SpecialMomentsSection from './components/SpecialMomentsSection';
 import CompetitionsSection from './components/CompetitionsSection';
+import ZSparkSection from './components/ZSparkSection';
 import Footer from './components/Footer';
 import { CheckCircle2, X, ArrowUp } from 'lucide-react';
 
@@ -115,6 +116,7 @@ export default function App() {
         <FacilitiesSection />
         <SpecialMomentsSection />
         <CompetitionsSection />
+        <ZSparkSection />
       </main>
 
       {/* Footer */}
